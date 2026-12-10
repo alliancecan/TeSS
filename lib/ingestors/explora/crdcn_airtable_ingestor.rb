@@ -73,6 +73,10 @@ module Ingestors
         event.timezone = TIMEZONE
 
         return event
+      rescue StandardError => e
+        error_str = "CRDCN ingestion failed (#{item['Title']}):\n#{e.full_message(highlight: false)}"
+        Rails.logger.error(error_str)
+        nil
       end
 
     end
